@@ -1,0 +1,13 @@
+{
+  "name": "TriBody Agents · 三体监工台",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "postCreateCommand": "bash scripts/setup.sh",
+  "postStartCommand": "nohup setsid bash scripts/start.sh --demo --host 0.0.0.0 --port 8765 > /tmp/tribody.log 2>&1 < /dev/null &",
+  "forwardPorts": [8765],
+  "portsAttributes": {
+    "8765": {
+      "label": "TriBody 监工台",
+      "onAutoForward": "openBrowserOnce"
+    }
+  }
+}
